@@ -667,10 +667,20 @@
 .toeks-rida {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: .5rem;
   margin-left: .6rem;
-  font-size: .95rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .03em;
   color: var(--ink);
+  cursor: default;
+  pointer-events: none;
+}
+.toeks-rida a,
+.toeks-rida .toeks-logo {
+  pointer-events: auto;
+  cursor: pointer;
 }
 .toeks-logo {
   display: inline-flex;
