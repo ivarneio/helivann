@@ -184,6 +184,7 @@ let T = {};
           return;
         }
         if (e.target.closest("#osalenNupp")) return;
+        if (e.target.closest("#toeksNupp")) return;
         e.preventDefault();
         const d = s.parentElement;
         if (d.open || d.classList.contains("avatud")) {
