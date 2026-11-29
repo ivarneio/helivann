@@ -1,7 +1,7 @@
 let T = {};
     let lang = localStorage.getItem("keel") || "et";
     let rowsCache = [];
-    let seaded = { telefon: "", facebook: "", instagram: "", bandcamp: "", youtube: "" };
+    let seaded = { telefon: "", facebook: "", instagram: "", bandcamp: "" };
     let sisu = { et: {}, en: {} };
 
     function formaat(d) {
@@ -20,6 +20,8 @@ let T = {};
       document.querySelectorAll(".langs button").forEach(b => {
         b.classList.toggle("on", b.dataset.lang === lang);
       });
+      const praegu = document.getElementById("langPraegu");
+      if (praegu) praegu.textContent = lang.toUpperCase();
       const telEl = document.querySelector("[data-i='telefon']");
       if (telEl) {
         const nr = (seaded.telefon || "").trim();
@@ -34,8 +36,6 @@ let T = {};
       if (ig) ig.href = seaded.instagram || "#";
       const bc = document.getElementById("link-bc");
       if (bc) bc.href = seaded.bandcamp || "#";
-      const yt = document.getElementById("link-yt");
-      if (yt) yt.href = seaded.youtube || "#";
       const toeks = document.getElementById("toeksNupp");
       if (toeks) toeks.href = seaded.bandcamp || "#";
       const kast = document.getElementById("huvitavSisu");
@@ -89,12 +89,30 @@ let T = {};
 
     document.querySelectorAll(".langs button").forEach(b => {
       b.addEventListener("click", () => {
+        if (!b.dataset.lang) return;
         lang = b.dataset.lang;
         localStorage.setItem("keel", lang);
+        const praegu = document.getElementById("langPraegu");
+        if (praegu) praegu.textContent = lang.toUpperCase();
+        const wrap = document.querySelector(".langs");
+        if (wrap) wrap.classList.remove("lahti");
         apply();
         if (document.getElementById("raamat")?.classList.contains("sees") && window.avaRaamat) window.avaRaamat();
       });
     });
+    const langPraegu = document.getElementById("langPraegu");
+    if (langPraegu) {
+      langPraegu.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wrap = document.querySelector(".langs");
+        if (wrap) wrap.classList.toggle("lahti");
+      });
+    }
+    document.addEventListener("click", () => {
+      const wrap = document.querySelector(".langs");
+      if (wrap) wrap.classList.remove("lahti");
+    });
+
 
     function kuiKeriLopp(cb) {
       let t;
@@ -642,4 +660,17 @@ let T = {};
       ehitaGalerii(pildid || []);
     }).catch(() => {
       apply();
+    });
+
+    const langPraegu = document.getElementById("langPraegu");
+    if (langPraegu) {
+      langPraegu.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wrap = document.querySelector(".langs");
+        if (wrap) wrap.classList.toggle("lahti");
+      });
+    }
+    document.addEventListener("click", () => {
+      const wrap = document.querySelector(".langs");
+      if (wrap) wrap.classList.remove("lahti");
     });
