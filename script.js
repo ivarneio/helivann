@@ -1,7 +1,7 @@
 let T = {};
     let lang = localStorage.getItem("keel") || "et";
     let rowsCache = [];
-    let seaded = { telefon: "", facebook: "", instagram: "", bandcamp: "" };
+    let seaded = { telefon: "", facebook: "", instagram: "", bandcamp: "", youtube: "" };
     let sisu = { et: {}, en: {} };
 
     function formaat(d) {
@@ -36,6 +36,8 @@ let T = {};
       if (ig) ig.href = seaded.instagram || "#";
       const bc = document.getElementById("link-bc");
       if (bc) bc.href = seaded.bandcamp || "#";
+      const yt = document.getElementById("link-yt");
+      if (yt) yt.href = seaded.youtube || "#";
       const toeks = document.getElementById("toeksNupp");
       if (toeks) toeks.href = seaded.bandcamp || "#";
       const kast = document.getElementById("huvitavSisu");
