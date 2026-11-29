@@ -34,6 +34,8 @@ let T = {};
       if (ig) ig.href = seaded.instagram || "#";
       const bc = document.getElementById("link-bc");
       if (bc) bc.href = seaded.bandcamp || "#";
+      const toeks = document.getElementById("toeksNupp");
+      if (toeks) toeks.href = seaded.bandcamp || "#";
       const kast = document.getElementById("huvitavSisu");
       if (kast) {
         const p = sisu[lang] || sisu.et || {};
@@ -508,248 +510,133 @@ let T = {};
       const tehe = document.getElementById("soelTehe");
       document.querySelectorAll("input[name=soelValik]").forEach(x => { x.checked = false; });
       if (Math.random() < 0.5) {
-        const vasak = Math.floor(Math.random() * (vastus + 1));
-        if (tehe) tehe.textContent = vasak + " + " + (vastus - vasak) + " = ?";
+        const a = 1 + Math.floor(Math.random() * 5);
+        const b = vastus + a;
+        tehe.textContent = b + " - " + a;
       } else {
-        const parem = Math.floor(Math.random() * 4);
-        if (tehe) tehe.textContent = (vastus + parem) + " − " + parem + " = ?";
+        const a = 1 + Math.floor(Math.random() * 4);
+        const b = Math.max(1, vastus - a);
+        tehe.textContent = a + " + " + b;
       }
       soelVastus = vastus;
     }
-    let soovSaadetud = false;
-    function peidaSoovSisu() {
+    function naitaSoovSoel() {
+      soelOk = false;
       const soel = document.getElementById("soel");
       const vorm = document.getElementById("soovVorm");
-      const ootab = document.getElementById("soovOotab");
-      const tulem = document.getElementById("soovTulem");
-      if (soel) soel.classList.add("peidus");
+      if (soel) soel.classList.remove("peidus");
       if (vorm) vorm.classList.add("peidus");
-      if (ootab) { ootab.classList.add("peidus"); ootab.classList.remove("sees"); }
-      if (tulem) tulem.classList.add("peidus");
-    }
-    function naitaSoovOotus() {
-      peidaSoovSisu();
-      const ootab = document.getElementById("soovOotab");
-      if (ootab) { ootab.classList.remove("peidus"); ootab.classList.add("sees"); }
-    }
-    function naitaSoovTeavitus() {
-      peidaSoovSisu();
-      const tulem = document.getElementById("soovTulem");
-      const pack = T[lang] || T.et || {};
-      if (!tulem) return;
-      let viimane = {};
-      try { viimane = JSON.parse(sessionStorage.getItem("soovViimane") || "{}"); } catch (e) {}
-      const pea = pack.soov_teel_pealkiri || pack.soov_teel || "TEAVITUS SAADETUD";
-      const kaks = String(pack.soov_teel_kinnitus || "")
-        .split("{{yritus}}").join(viimane.yritus || "");
-      const kolm = String(pack.soov_teel_meelde || "")
-        .split("{{email}}").join(viimane.email || "");
-      let html = "<p class='soov-pealkiri'></p>";
-      if (kaks) html += "<p class='soov-lause'></p>";
-      if (kolm) html += "<p class='soov-lause'></p>";
-      tulem.innerHTML = html;
-      tulem.querySelector(".soov-pealkiri").textContent = pea;
-      const laused = tulem.querySelectorAll(".soov-lause");
-      if (laused[0] && kaks) laused[0].textContent = kaks;
-      if (laused[1] && kolm) laused[1].textContent = kolm;
-      tulem.classList.remove("peidus");
-    }
-    (function puhastaPärastSaatmist() {
-      const q = new URLSearchParams(location.search);
-      if (q.get("saadetud") !== "1") return;
-      soovSaadetud = true;
-      const vorm = document.getElementById("soovVorm");
-      if (vorm) vorm.reset();
-      naitaSoovTeavitus();
-      history.replaceState({}, "", location.pathname + (location.hash || ""));
-    })();
-    function yritusId(e, i) { return e.id || ("U" + String(i + 1).padStart(3, "0")); }
-    function tulevased() {
-      const tana = new Date();
-      const tanaStr = tana.getFullYear() + "-" + String(tana.getMonth()+1).padStart(2,"0") + "-" + String(tana.getDate()).padStart(2,"0");
-      return rowsCache.filter(e => (e.kuupaev || "") >= tanaStr).slice().sort((a, b) => (a.kuupaev || "").localeCompare(b.kuupaev || ""));
+      uusTehe();
     }
     function taidaSoovValik() {
       const sel = document.getElementById("soovYritus");
+      const euro = document.getElementById("soovEuro");
       if (!sel) return;
-      const soon = tulevased();
-      sel.innerHTML = soon.map((e, i) => {
-        const id = yritusId(e, i);
-        const nimi = (formaat(e.kuupaev) + " · " + (e.kellaaeg || "") + " · " + (e.koht || "")).trim();
-        return "<option value='" + id + "' data-euro='" + (e.euro || "") + "'>" + nimi + "</option>";
-      }).join("");
-      uuendaEuro();
-      const vorm = document.getElementById("soovVorm");
-      if (vorm) vorm.removeAttribute("action");
-      const voti = document.getElementById("soovVoti");
-      if (voti) voti.value = seaded.soov_voti || "kahevahel-soov";
-      const tagasi = document.getElementById("soovTagasi");
-      if (tagasi) tagasi.value = "https://ivar.neio.ee/soundbath/";
-    }
-    function uuendaEuro() {
-      const sel = document.getElementById("soovYritus");
-      const el = document.getElementById("soovEuro");
-      if (!sel || !el) return;
-      const pack = T[lang] || T.et || {};
-      const opt = sel.selectedOptions[0];
-      const euro = opt ? opt.getAttribute("data-euro") : "";
-      el.textContent = euro ? ((pack.soov_euro || "Selle õhtu energiavahetus:") + " " + euro + " €") : "";
-    }
-    function naitaSoovVorm() {
-      document.getElementById("soel").classList.add("peidus");
-      document.getElementById("soovVorm").classList.remove("peidus");
-    }
-    function naitaSoovSoel() {
-      if (soovSaadetud) { naitaSoovTeavitus(); return; }
-      if (soelOk) naitaSoovVorm();
-      else {
-        peidaSoovSisu();
-        document.getElementById("soel").classList.remove("peidus");
-        uusTehe();
+      const tana = new Date();
+      const tanaStr = tana.getFullYear() + "-" + String(tana.getMonth()+1).padStart(2,"0") + "-" + String(tana.getDate()).padStart(2,"0");
+      const soon = rowsCache.filter(e => (e.kuupaev || "") >= tanaStr).slice().sort((a, b) => a.kuupaev.localeCompare(b.kuupaev));
+      const eelmine = sel.value;
+      sel.innerHTML = "";
+      soon.forEach(e => {
+        const o = document.createElement("option");
+        o.value = e.voti || e.kuupaev;
+        o.textContent = formaat(e.kuupaev) + " · " + (e.kellaaeg || "") + (e.koht ? " · " + e.koht : "");
+        o.dataset.euro = e.euro || "";
+        sel.appendChild(o);
+      });
+      if (eelmine) sel.value = eelmine;
+      if (euro) {
+        const valitud = sel.options[sel.selectedIndex];
+        euro.textContent = valitud && valitud.dataset.euro ? "Energiavahetus: " + valitud.dataset.euro + " €" : "";
       }
     }
-    function avaSoov() {
-      const tulekul = document.getElementById("tulekul");
-      const soov = document.getElementById("soov");
-      if (tulekul) {
-        tulekul.open = true;
-        requestAnimationFrame(() => tulekul.classList.add("avatud"));
-      }
-      if (soov) soov.classList.remove("peidus");
-      naitaSoovSoel();
-      const siht = document.getElementById("soovTulem") && !document.getElementById("soovTulem").classList.contains("peidus")
-        ? document.getElementById("soovTulem")
-        : (document.getElementById("soovVorm") && !document.getElementById("soovVorm").classList.contains("peidus")
-          ? document.getElementById("soovVorm")
-          : document.getElementById("soel"));
-      setTimeout(() => {
-        if (!siht) return;
-        const foot = document.querySelector("footer");
-        const vari = foot ? foot.getBoundingClientRect().height + 12 : 70;
-        const y = siht.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-      }, 280);
+    const soovYritus = document.getElementById("soovYritus");
+    if (soovYritus) {
+      soovYritus.addEventListener("change", taidaSoovValik);
     }
-    (function () {
-      const q = new URLSearchParams(location.search);
-      if (q.get("saadetud") === "1") {
-        soovSaadetud = true;
+    const soelEdasi = document.getElementById("soelEdasi");
+    if (soelEdasi) {
+      soelEdasi.addEventListener("click", () => {
+        const valik = document.querySelector("input[name=soelValik]:checked");
+        if (!valik || Number(valik.value) !== soelVastus) {
+          uusTehe();
+          return;
+        }
+        soelOk = true;
+        const soel = document.getElementById("soel");
         const vorm = document.getElementById("soovVorm");
-        if (vorm) vorm.reset();
-        sessionStorage.removeItem("soovInimene");
-        naitaSoovTeavitus();
-        history.replaceState({}, "", location.pathname + location.hash);
-      }
-    })();
-    const jalg = document.getElementById("jalgSoov");
-    if (jalg) {
-      jalg.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        avaSoov();
+        if (soel) soel.classList.add("peidus");
+        if (vorm) vorm.classList.remove("peidus");
       });
     }
-    document.getElementById("soelEdasi").addEventListener("click", () => {
-      const pack = T[lang] || T.et || {};
-      const val = document.querySelector("input[name=soelValik]:checked");
-      if (!val || Number(val.value) !== soelVastus) {
-        alert(pack.soel_vale || "Proovi veel.");
-        return;
-      }
-      soelOk = true;
-      naitaSoovVorm();
-    });
-    document.getElementById("soovYritus").addEventListener("change", uuendaEuro);
-    document.getElementById("soovVorm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const keelVali = document.getElementById("soovKeel");
-      if (keelVali) keelVali.value = lang;
-      const pack = T[lang] || T.et || {};
-      const f = e.target;
-      const nupp = f.querySelector(".saada");
-      const tulem = document.getElementById("soovTulem");
-      if (!f.nimi.value.trim() || !f.email.value.trim() || !f.telefon.value.trim()) {
-        alert(pack.soov_kohustus || "Nimi, email ja telefon on vaja.");
-        return;
-      }
-      const url = (seaded && seaded.soov_url) || f.action;
-      if (!url) {
-        alert("Vorm ei ole veel ühendatud.");
-        return;
-      }
-      const fd = new FormData(f);
-      fd.set("ajax", "1");
-      fd.set("keel", lang);
-      if (nupp) nupp.disabled = true;
-      naitaSoovOotus();
-      const sel = document.getElementById("soovYritus");
-      const yritusTekst = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "";
-      const emailTekst = (f.email.value || "").trim();
-      try {
-        sessionStorage.setItem("soovViimane", JSON.stringify({ yritus: yritusTekst, email: emailTekst }));
-      } catch (err) {}
-      fetch(url, { method: "POST", body: fd, mode: "no-cors" })
-        .then(function () {
-          f.reset();
-          soelOk = false;
-          soovSaadetud = true;
-          naitaSoovTeavitus();
-        })
-        .catch(function () {
-          document.getElementById("soovVorm").classList.remove("peidus");
-          document.getElementById("soovOotab").classList.add("peidus");
-          document.getElementById("soovOotab").classList.remove("sees");
+
+    const soovVorm = document.getElementById("soovVorm");
+    if (soovVorm) {
+      soovVorm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!soelOk) return;
+        const ootab = document.getElementById("soovOotab");
+        const tulem = document.getElementById("soovTulem");
+        const nupp = soovVorm.querySelector("button[type=submit]");
+        if (ootab) ootab.classList.add("sees");
+        if (tulem) { tulem.classList.add("peidus"); tulem.textContent = ""; }
+        if (nupp) nupp.disabled = true;
+        try {
+          const data = new FormData(soovVorm);
+          const url = seaded.soov_url;
+          const voti = seaded.soov_voti;
+          if (!url || !voti) throw new Error("Puudub");
+          data.set("voti", voti);
+          data.set("tagasi", location.href.split("#")[0]);
+          data.set("keel", lang);
+          const res = await fetch(url, { method: "POST", body: data });
+          const json = await res.json();
           if (tulem) {
-            tulem.textContent = pack.soov_viga || "Ei läinud läbi. Proovi uuesti või kirjuta kahevahel@neio.ee";
-            tulem.style.color = "#8b2e2e";
+            tulem.innerHTML = "";
+            const pealkiri = document.createElement("p");
+            pealkiri.className = "soov-pealkiri";
+            pealkiri.textContent = json.pealkiri || "";
+            tulem.appendChild(pealkiri);
+            (json.laused || []).forEach(s => {
+              const p = document.createElement("p");
+              p.className = "soov-lause";
+              p.textContent = s;
+              tulem.appendChild(p);
+            });
             tulem.classList.remove("peidus");
           }
-        })
-        .finally(function () {
+          soovVorm.classList.add("peidus");
+        } catch (err) {
+          if (tulem) {
+            tulem.textContent = "Midagi läks valesti. Proovi uuesti või kirjuta otse.";
+            tulem.classList.remove("peidus");
+          }
+        } finally {
+          if (ootab) ootab.classList.remove("sees");
           if (nupp) nupp.disabled = false;
-        });
-    });
-
-    function laeTabeliNimekiri(url) {
-      return new Promise(function (resolve, reject) {
-        if (!url) { reject(); return; }
-        const baas = url.split("?")[0];
-        const cb = "kvList" + Date.now();
-        const t = setTimeout(function () {
-          cleanup();
-          reject();
-        }, 15000);
-        function cleanup() {
-          clearTimeout(t);
-          try { delete window[cb]; } catch (e) {}
-          if (s && s.parentNode) s.parentNode.removeChild(s);
         }
-        window[cb] = function (data) {
-          cleanup();
-          resolve(Array.isArray(data) ? data : []);
-        };
-        const s = document.createElement("script");
-        s.src = baas + "?list=1&callback=" + cb;
-        s.onerror = function () { cleanup(); reject(); };
-        document.head.appendChild(s);
       });
     }
 
     Promise.all([
-      fetch("tekstid.json", { cache: "no-store" }).then(r => r.json()),
-      fetch("seaded.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({})),
-      fetch("sisu.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({ et: {}, en: {} })),
-      fetch("pildid.json", { cache: "no-store" }).then(r => r.json()).catch(() => [])
-    ]).then(([tekstid, s, sisuFail, pildid]) => {
+      fetch("tekstid.json").then(r => r.json()),
+      fetch("seaded.json").then(r => r.json()).catch(() => ({})),
+      fetch("sisu.json").then(r => r.json()).catch(() => ({}))
+    ]).then(([tekstid, s, sis]) => {
       T = tekstid;
-      seaded = Object.assign(seaded, s);
-      sisu = sisuFail;
-      ehitaGalerii(pildid);
-      const url = seaded.soov_url || "";
-      return laeTabeliNimekiri(url).catch(function () { return []; });
-    }).then((rows) => {
-      rowsCache = Array.isArray(rows) ? rows : [];
+      seaded = Object.assign(seaded, s || {});
+      sisu = sis || {};
       apply();
+      const tagasi = document.getElementById("soovTagasi");
+      if (tagasi) tagasi.value = location.href.split("#")[0];
+      return fetch("list.json").then(r => r.json()).catch(() => []);
+    }).then(rows => {
+      rowsCache = rows || [];
+      renderList();
+      taidaSoovValik();
+      return fetch("pildid.json").then(r => r.json()).catch(() => []);
+    }).then(pildid => {
+      ehitaGalerii(pildid || []);
     }).catch(() => {
-      document.getElementById("jargmine").textContent = "Listi ei saanud laadida.";
+      apply();
     });
