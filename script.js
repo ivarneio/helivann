@@ -660,6 +660,19 @@ let T = {};
       return fetch("pildid.json").then(r => r.json()).catch(() => []);
     }).then(pildid => {
       ehitaGalerii(pildid || []);
+      laeKuula();
     }).catch(() => {
       apply();
+      laeKuula();
     });
+
+    function laeKuula() {
+      fetch("bandcamp.json").then(r => r.json()).then(list => {
+        const kast = document.getElementById("kuulaList");
+        if (!kast || !Array.isArray(list)) return;
+        kast.innerHTML = list.map(item => {
+          const src = item.embed || "";
+          return `<div class="kuula-item"><iframe src="${src}" seamless><a href="${src}">${item.nimi || ""}</a></iframe></div>`;
+        }).join("");
+      }).catch(() => {});
+    }
