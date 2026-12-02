@@ -711,3 +711,30 @@
 .toeks-logo:hover {
   opacity: .85;
 }
+
+/* Kuula / Mediteeri */
+.kuula {
+  margin: 1.2rem 0 1.8rem;
+}
+.kuula h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  margin: 0 0 1rem;
+  text-align: center;
+}
+.kuula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.kuula-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.kuula-item iframe {
+  width: 100%;
+  border: 0;
+  min-height: 120px;
+}
