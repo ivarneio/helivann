@@ -671,8 +671,7 @@ let T = {};
         const kast = document.getElementById("kuulaList");
         if (!kast || !Array.isArray(list)) return;
         kast.innerHTML = list.map(item => {
-          const html = item.embed || "";
-          return `<div class="kuula-item">${html}</div>`;
+          return `<div class="kuula-item">${item.embed || ""}</div>`;
         }).join("");
       }).catch(() => {});
     }
