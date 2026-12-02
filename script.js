@@ -671,12 +671,8 @@ let T = {};
         const kast = document.getElementById("kuulaList");
         if (!kast || !Array.isArray(list)) return;
         kast.innerHTML = list.map(item => {
-          let src = item.embed || "";
-          if (src.includes("<iframe")) {
-            const m = src.match(/src="([^"]+)"/);
-            if (m) src = m[1];
-          }
-          return `<div class="kuula-item"><iframe src="${src}" seamless style="border:0;width:100%;height:120px;"><a href="${src}">${item.nimi || ""}</a></iframe></div>`;
+          const html = item.embed || "";
+          return `<div class="kuula-item">${html}</div>`;
         }).join("");
       }).catch(() => {});
     }
