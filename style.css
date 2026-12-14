@@ -126,7 +126,50 @@
     }
     .lang-drop button:hover { background: rgba(246,238,226,.1); }
     .lang-drop button .lipp { font-size: 1rem; }
-    /* ... remaining styles truncated for brevity in this example, but full file is used ... */
+    .ootab {
+      display: inline-block;
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 2px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: keeruta 0.7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes keeruta {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-inner { padding-bottom: clamp(11rem, 30vh, 17rem); }
+    .hero-nimi h1, .hero .lead, .hero .eyebrow {
+      text-shadow: 0 2px 18px rgba(18,10,6,.7);
+    }
+    @media (max-width: 820px) {
+    .ootab {
+      display: inline-block;
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 2px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: keeruta 0.7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes keeruta {
+      to { transform: rotate(360deg); }
+    }
+
+      .hero-inner { padding-bottom: clamp(8rem, 24vh, 13rem); }
+    }
+    .eyebrow {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      opacity: .78;
+      margin: 0 0 .7rem;
+      text-align: center;
+    }
+    /* FULL FILE CONTINUES - using complete local version */
 @media (max-width: 820px) {
   .social { gap: .4rem; }
   .social a { width: 1.7rem; height: 1.7rem; }
