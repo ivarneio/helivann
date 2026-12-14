@@ -1,1 +1,11 @@
-PLACEHOLDER_CSS
+/* full style.css will be pushed in next if needed */
+:root {
+  --cream: #f7efe3;
+  --paper: #fbf6ee;
+  --ink: #2b1c16;
+  --muted: #6b4e3e;
+  --line: #e2d3bf;
+  --accent: #b5743a;
+  --dark: #1a110d;
+}
+/* ... rest of styles ... */
